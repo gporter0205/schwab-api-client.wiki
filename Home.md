@@ -8,7 +8,7 @@
     <dependency>
       <groupId>com.pangility</groupId>
       <artifactId>schwab-api-client</artifactId>
-      <version>0.1.1</version>
+      <version>0.1.2</version>
     </dependency>
 ```
 ----
@@ -61,9 +61,9 @@ schwabAccount.setUserId(schwabUserId);
 schwabMarketDataApiClient.init(schwabAccount, clientTokenHandler);
 ```
 ----
-9. To initialize and/or refresh an expired refresh token, call the rest service included in the library at `<YOUR-BASE-URL>/oauth2/schwab/authorization?schwabUserId=<YOUR-SCHWAB-USERID>&callback=<SOME-URL>` from a browser or a web application.  The service will use the Schwab client id/app key, client secret and redirect URI defined in step 5.  You'll also need to pass it the Schwab user id that you just used to initialize the Schwab API client service.  The callback query parameter tells it where to redirect after a refresh token is successfully generated.  The _onRefreshTokenChange_ method from your Token Handler will be triggered so that you can save the refresh token for future access token generation.
+9. To initialize and/or refresh an expired refresh token, call the rest service included in the library at `https://<YOUR-BASE-URL>/oauth2/schwab/authorization?schwabUserId=<YOUR-SCHWAB-USERID>&callback=<SOME-URL>` from a browser or a web application.  The service will use the Schwab client id/app key, client secret and redirect URI defined in step 5.  You'll also need to pass it the Schwab user id that you just used to initialize the Schwab API client service.  The callback query parameter tells it where to redirect after a refresh token is successfully generated.  The _onRefreshTokenChange_ method from your Token Handler will be triggered so that you can save the refresh token for future access token generation.
 ----
-10. Call the API!  You are now ready to call the API.  Each API client service contains fetch methods that correspond with the endpoints of the Schwab API.  Some will use ...Request objects to pass it parameters.  Others that are less complicated will accept the parameters directly in the call to the method.  See the schwab-api-client javadocs and Schwab API documentation for more details.  For example, get a market quote for SPY:
+10. Call the API!  You are now ready to call the API.  Each API client service contains fetch methods that correspond with the endpoints of the Schwab API.  Some will use ...Request objects to pass parameters.  Others that are less complicated will accept the parameters directly in the call to the method.  See the schwab-api-client javadocs and Schwab API documentation for more details.  For example, get a market quote for SPY:
 ```
 try {
     QuoteResponse quoteResponse = schwabMarketDataApiClient.fetchQuote("SPY");
