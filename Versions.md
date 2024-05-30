@@ -13,6 +13,7 @@
 * Allow any 2xx response code to be processed as successful
 
 ### Version 0.1.2
+* Added happy path for all accounts and trading end points.
 
 ### Version 0.1.1
-* Initial version with happy path market data APIs
+* Initial version with happy path market data end points.
