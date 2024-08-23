@@ -65,22 +65,20 @@ schwabMarketDataApiClient.init(schwabAccount, clientTokenHandler);
 ----
 10. Call the API!  You are now ready to call the API.  Each API client service contains fetch methods that correspond with the endpoints of the Schwab API.  Some will use ...Request objects to pass parameters.  Others that are less complicated will accept the parameters directly in the call to the method.  See the schwab-api-client javadocs and Schwab API documentation for more details.  For example, get a market quote for SPY:
 ```
-try {
-    QuoteResponse quoteResponse = schwabMarketDataApiClient.fetchQuote("SPY");
-} catch (SymbolNotFoundException e) {
-    // handle the exception
-}
+schwabMarketDataApiClient.fetchQuoteToMono("SPY")
+        .flatMap(quoteResponse -> // do something with the quote)
+        .onErrorResume(SymbolNotFoundException.class, e -> // handle the exception)
+        .subscribe();
 ```
 or get the movers on the NYSE with a ...Request object:
 ```
 MoversRequest moversRequest = MoversRequest.Builder.moversRequest()
         .withIndexSymbol(MoversRequest.IndexSymbol.NYSE)
         .build();
-try {
-    schwabMarketDataApiClient.fetchMovers(moversRequest);
-} catch (SymbolNotFoundException e) {
-    // handle the exception
-}
+schwabMarketDataApiClient.fetchMoversToFlux(moversRequest)
+        .flatMap(screener -> // do something with the response)
+        .onErrorResume(SymbolNotFoundException.class, e -> // handle the exception)
+        .subscribe();
 ```
 ----
 See [Schwab API Client Example](https://github.com/gporter0205/schwab-client-example) for a working example project.
