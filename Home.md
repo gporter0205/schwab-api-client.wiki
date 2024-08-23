@@ -8,7 +8,7 @@
     <dependency>
       <groupId>com.pangility</groupId>
       <artifactId>schwab-api-client</artifactId>
-      <version>0.1.3</version>
+      <version>0.1.5</version>
     </dependency>
 ```
 ----
