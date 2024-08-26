@@ -72,7 +72,7 @@ schwabMarketDataApiClient.fetchQuoteToMono("SPY")
 ```
 or get the movers on the NYSE with a ...Request object:
 ```
-MoversRequest moversRequest = MoversRequest.Builder.moversRequest()
+MoversRequest moversRequest = MoversRequest.builder()
         .withIndexSymbol(MoversRequest.IndexSymbol.NYSE)
         .build();
 schwabMarketDataApiClient.fetchMoversToFlux(moversRequest)
