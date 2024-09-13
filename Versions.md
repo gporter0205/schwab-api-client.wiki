@@ -1,3 +1,7 @@
+### Version 0.1.6
+- Fixed date format problem on fetchOptionChain to use just date instead of date/time
+- Add FLATTEN to the OrderStrategyType enum
+
 ### Version 0.1.3
 * access token refresh and retry on 401 NOT AUTHORIZED status.
 * error processing for 404 NOT FOUND status.
