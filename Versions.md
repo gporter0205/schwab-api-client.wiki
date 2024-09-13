@@ -10,6 +10,10 @@
 - Fixed problem with callback redirect after refresh token refresh.
 - Upgraded spring, lombok versions.
 
+### Version 0.1.4
+- Fixed problem with Account missing "otherFields". Schwab added a field and it broke deserialization.
+- bumped project reactor test library version.
+
 ### Version 0.1.3
 * access token refresh and retry on 401 NOT AUTHORIZED status.
 * error processing for 404 NOT FOUND status.
