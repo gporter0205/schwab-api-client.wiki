@@ -1,6 +1,14 @@
 ### Version 0.1.6
-- Fixed date format problem on fetchOptionChain to use just date instead of date/time
-- Add FLATTEN to the OrderStrategyType enum
+- Fixed date format problem on fetchOptionChain to use just date instead of date/time.
+- Add FLATTEN to the OrderStrategyType enum.
+
+### Version 0.1.5
+- Fixed bug in fetchPrice history with candle dates not being populated.
+- Deprecated custom Builder code in requests and replaced it with lombok annotation.
+- Removed package wildcard imports. Caused a problem with lombok.
+- Cleaned up reactive error handling.
+- Fixed problem with callback redirect after refresh token refresh.
+- Upgraded spring, lombok versions.
 
 ### Version 0.1.3
 * access token refresh and retry on 401 NOT AUTHORIZED status.
